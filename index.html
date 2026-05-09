@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>奥思风格 MBTI 测试</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" id="intro">
+        <div class="intro-copy">
+          <p class="eyebrow">AOSPSY 风格 · 十六型人格测评</p>
+          <h1>你是 i 人还是 e 人？探索你的十六型人格</h1>
+          <p class="lead">
+            参照奥思官网的 72 题标准版体验，采用四维连续倾向、清晰度和置信度报告。
+            题目为原创中文场景题，请按真实日常状态作答。
+          </p>
+          <div class="intro-actions">
+            <button class="primary-button" id="startBtn" type="button">标准版 72 题</button>
+            <button class="ghost-button" id="fullBtn" type="button">200 题完整版</button>
+            <button class="ghost-button" id="sampleBtn" type="button">查看结果样式</button>
+          </div>
+          <p class="note">完整版入口用于还原官网信息架构，本地版当前提供 72 题标准测试。</p>
+        </div>
+        <div class="type-wheel" aria-hidden="true">
+          <div class="wheel-core">MBTI</div>
+          <span class="tag tag-e">E</span>
+          <span class="tag tag-i">I</span>
+          <span class="tag tag-s">S</span>
+          <span class="tag tag-n">N</span>
+          <span class="tag tag-t">T</span>
+          <span class="tag tag-f">F</span>
+          <span class="tag tag-j">J</span>
+          <span class="tag tag-p">P</span>
+        </div>
+      </section>
+
+      <section class="test-panel hidden" id="testPanel" aria-live="polite">
+        <header class="test-header">
+          <div>
+            <p class="eyebrow" id="progressLabel">问题 1/72</p>
+            <h2 id="questionText"></h2>
+            <p class="question-hint" id="questionHint">请选择最符合你真实状态的程度</p>
+          </div>
+          <div class="progress-box">
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="percentLabel">0%</span>
+          </div>
+        </header>
+
+        <div class="scale" id="scale"></div>
+        <p class="tap-hint">点击选项后自动进入下一题</p>
+
+        <footer class="test-footer">
+          <button class="icon-button" id="prevBtn" type="button" aria-label="上一题" title="上一题">‹</button>
+          <button class="ghost-button" id="resetBtn" type="button">重新开始</button>
+          <button class="primary-button" id="nextBtn" type="button">下一题</button>
+        </footer>
+      </section>
+
+      <section class="result-panel hidden" id="resultPanel">
+        <div class="result-hero">
+          <div>
+            <p class="eyebrow">你的测试结果</p>
+            <h2 id="typeCode">INTJ</h2>
+            <p class="type-name" id="typeName"></p>
+          </div>
+          <button class="ghost-button" id="retakeBtn" type="button">重新测试</button>
+        </div>
+
+        <div class="result-grid">
+          <article class="result-main">
+            <h3>人格分析报告</h3>
+            <p id="typeSummary"></p>
+            <div class="report-tabs" id="reportTabs"></div>
+            <div class="report-copy" id="reportCopy"></div>
+          </article>
+
+          <aside class="score-card">
+            <h3>测量维度与置信度</h3>
+            <div id="bars"></div>
+            <p class="score-note">清晰度表示该维度倾向是否稳定，不代表能力高低。</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
